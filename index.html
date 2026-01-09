@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buddy - Learn to Code</title>
+  <meta name="description" content="Buddy is a beginner-friendly coding playground to learn HTML, CSS, and JavaScript">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">
+      <div class="logo-icon">🐾</div>
+      <span>Buddy</span>
+    </div>
+    <p class="tagline">Your friendly coding companion</p>
+  </header>
+
+  <main class="playground">
+    <div class="editor-section">
+      <div class="tabs">
+        <button class="tab active" data-tab="html">index.html</button>
+        <button class="tab" data-tab="css">style.css</button>
+        <button class="tab" data-tab="js">script.js</button>
+      </div>
+      <div class="editor-container">
+        <div class="line-numbers" id="lineNumbers"></div>
+        <textarea id="codeEditor" spellcheck="false"></textarea>
+      </div>
+      <div class="editor-actions">
+        <button id="runBtn" class="btn btn-primary">▶ Run</button>
+        <button id="resetBtn" class="btn btn-secondary">↺ Reset</button>
+        <button id="buddyBtn" class="btn btn-buddy">🐾 Ask Buddy</button>
+      </div>
+    </div>
+
+    <div class="preview-section">
+      <div class="preview-header">
+        <span>Live Preview</span>
+      </div>
+      <iframe id="previewFrame" sandbox="allow-scripts"></iframe>
+      
+      <div id="errorPanel" class="error-panel hidden">
+        <div class="error-header">
+          <span id="errorCount">0 issues found</span>
+        </div>
+        <div id="errorList"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Buddy Chat Modal -->
+  <div id="buddyModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div class="buddy-avatar">🐾</div>
+        <h3>Chat with Buddy</h3>
+        <button id="closeModal" class="close-btn">&times;</button>
+      </div>
+      <div id="chatMessages" class="chat-messages">
+        <div class="message buddy">
+          <span class="avatar">🐾</span>
+          <div class="bubble">Hi! I'm Buddy, your coding helper! Ask me anything about HTML, CSS, or JavaScript. I can also help explain errors!</div>
+        </div>
+      </div>
+      <div class="chat-input-container">
+        <input type="text" id="chatInput" placeholder="Ask Buddy a question..." />
+        <button id="sendBtn" class="btn btn-primary">Send</button>
+      </div>
+      <div class="quick-questions">
+        <button class="quick-btn" data-q="What is HTML?">What is HTML?</button>
+        <button class="quick-btn" data-q="How do I add a button?">Add a button?</button>
+        <button class="quick-btn" data-q="What is CSS?">What is CSS?</button>
+        <button class="quick-btn" data-q="Explain my errors">Explain errors</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
